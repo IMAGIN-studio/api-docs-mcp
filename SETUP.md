@@ -228,6 +228,18 @@ You can use just `"uvx"` here (no full path needed).
 
 To debug connection issues, run: `claude --mcp-debug`
 
+#### Skills
+
+The server also ships step-by-step guides as MCP skills (for example `getimage-url`,
+`spinner-360`, `paint-swatches` and `troubleshoot-images`). Claude Code 2.1.331 or later loads
+them from a server configured as above: type `/` and look for `imagin-docs:<skill>`, or just
+describe the task and Claude picks the matching skill. Skills over MCP is in public beta: Team and
+Enterprise organizations have to turn it on, and the Claude Desktop extension and
+`claude_desktop_config.json` do not load skills yet. Other agents ignore them and use
+`search_docs` as before.
+
+To turn the skills off, set the environment variable `IMAGIN_DOCS_SKILLS=0` for the server.
+
 ---
 
 ### 4B. Claude Desktop App

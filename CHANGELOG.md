@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.31] - 2026-11-30
+
+### Added
+- Nine step-by-step guides served as MCP skills (Skills over MCP, SEP-2640, public beta): `getimage-url`, `mobile-app-images`, `email-images`, `spinner-360`, `lifestyle-images`, `paint-swatches`, `car-listing`, `signed-urls` and `troubleshoot-images`, one per guide in the public docs. Each holds the procedure and names the `search_docs` queries for current values, so the facts stay in the docs. They ship inside the package (`src/skills/`) and load in Claude Code 2.1.331 or later for servers the user adds; the Claude Desktop extension does not load skills yet, and other clients ignore them. `IMAGIN_DOCS_SKILLS=0` turns them off. FastMCP marks its skills API experimental, so registration is guarded: if it fails, the error is logged and reported (with telemetry on) and `search_docs` keeps working.
+- Tests for the skills: Agent Skills frontmatter rules, size limits, no terms the public docs do not describe, the skills listed and readable through an MCP client, and a drift check that every endpoint, parameter and header a skill names still exists in the docs.
+- Bitbucket pipeline step "Skills drift check (docs repo)" on main, preprod, prod and full-validation: `make check-skills-drift` makes a fresh shallow clone of the docs repository and runs the drift check against it. It runs in CI only; `make test` skips it, and it never reads the server's own data folder.
+
+### Changed
+- The server instructions, sent to every client on every connection, grew from one line to the ground rules that hold for every integration, each taken from the public docs: the request format, which API serves which need, the required getImage data points, leaving unknown data points out, serving images from the CDN, placeholders on first request, and keeping the customer secret on a backend.
+
+### Removed
+- FastMCP's startup banner. Besides printing to stderr, which MCP clients do not show, it asked PyPI for a newer FastMCP on every server start, a network call nobody asked for. The opt-in crash reporting (`IMAGIN_DOCS_TELEMETRY`) is unchanged.
+
+## [0.1.30] - 2026-11-26
+
+### Removed
+- TestPyPI publishing: the `publish-testpypi` step in the `preprod` pipeline and the `publish-test` Makefile target. Releases go to real PyPI through GitHub Actions with OIDC, so the TestPyPI upload was the only step still using a long-lived token (`TESTPYPI_TOKEN`), and nothing installed from it. The TestPyPI project has been deleted. The `TESTPYPI_TOKEN` repository variable has been removed from the Bitbucket settings.
+- The `publish` Makefile target, which uploaded to PyPI with twine. No pipeline called it since PyPI publishing moved to GitHub Actions. `twine` went with it from `requirements-dev.txt`, and `requirements.lock` lost twine and the 14 packages only it needed.
+
 ## [0.1.29] - 2026-11-10
 
 ### Added

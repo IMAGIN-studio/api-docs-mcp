@@ -82,6 +82,27 @@ Or go further and build with it:
 
 Your assistant reads our docs and writes the integration code for you.
 
+## Skills
+
+Besides the `search_docs` tool, the server ships step-by-step guides as MCP skills. Each one walks
+your assistant through one kind of integration and sends it to the docs for current values:
+
+| Skill | For |
+|-------|-----|
+| `getimage-url` | Building a getImage URL from your vehicle data (the base of every other image skill) |
+| `mobile-app-images` | Native apps: Referer header and local caching |
+| `email-images` | E-mail campaigns and newsletters |
+| `spinner-360` | Interactive 360° spinners |
+| `lifestyle-images` | Cars in lifestyle scenes |
+| `paint-swatches` | Colour pickers with getPaints and getPaintSwatches |
+| `car-listing` | Make and model pickers with getCarListing |
+| `signed-urls` | Hiding your customer key with getSignedUrl |
+| `troubleshoot-images` | Finding out why an image is not the expected one |
+
+Skills over MCP is in public beta. Today it works in Claude Code 2.1.331 or later, for servers you
+add yourself (such as `.mcp.json`); type `/` to find them as `imagin-docs:<skill>`. Other clients
+ignore the skills and keep using `search_docs`. To turn them off, set `IMAGIN_DOCS_SKILLS=0`.
+
 ## Packages
 
 | Registry | Package | Install |

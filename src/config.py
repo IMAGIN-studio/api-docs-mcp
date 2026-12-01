@@ -44,6 +44,11 @@ OPENAPI_ENABLED: bool = os.getenv("IMAGIN_DOCS_OPENAPI", "1").lower() in ("1", "
 OPENAPI_SPEC_RELPATH = ".gitbook/assets/openapi (1).yaml"  # relative to DOCS_DIR
 OPENAPI_DOCS_URL = "https://docs.imagin.studio"  # per-endpoint result URL; "" to omit
 
+# Skills over MCP (SEP-2640): step-by-step guides served next to search_docs, one folder per skill.
+# They ship inside the package. Users turn them off with IMAGIN_DOCS_SKILLS=0.
+SKILLS_DIR = Path(__file__).parent / "skills"
+SKILLS_ENABLED: bool = os.getenv("IMAGIN_DOCS_SKILLS", "1").lower() in ("1", "true", "yes")
+
 # Search settings
 SEARCH_TOP_K = 5
 SEARCH_TOP_K_MAX = 20

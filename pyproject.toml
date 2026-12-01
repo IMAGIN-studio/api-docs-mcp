@@ -16,7 +16,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "imagin-studio-api-docs-mcp"
-version = "0.1.29"
+version = "0.1.31"
 description = "Give your AI coding assistant direct access to the IMAGIN.studio vehicle imagery API docs."
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -58,6 +58,11 @@ imagin-studio-api-docs-mcp = "src.main:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
+
+# The MCP skills (src/skills/<name>/SKILL.md) are data, not Python packages: list them so the wheel
+# carries them. MANIFEST.in's `graft src` covers the sdist.
+[tool.setuptools.package-data]
+src = ["skills/*/*.md"]
 
 # =============================================================================
 # Ruff - Linting and Formatting
